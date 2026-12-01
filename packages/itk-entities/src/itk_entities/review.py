@@ -143,8 +143,8 @@ def start_review_verification(
                 ]
 
         def run() -> None:
+            from itk_core.errors import LLMError
             from jsonschema import ValidationError
-            from openai import OpenAIError
 
             try:
                 report = asyncio.run(
@@ -181,7 +181,7 @@ def start_review_verification(
                 RuntimeError,
                 KeyError,
                 ValidationError,
-                OpenAIError,
+                LLMError,
             ) as exc:
                 _logger.exception("Review verification failed; checkpoints retained")
                 session.review_verification_progress.error = str(exc)

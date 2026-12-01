@@ -1,5 +1,4 @@
 import json
-import sys
 from types import SimpleNamespace
 
 from itk_entities.multilingual import make_query_translator
@@ -22,15 +21,15 @@ from itk_schemify.value_cleanup import clean_compound_values
 def test_openai_audit_uses_responses_json_format(monkeypatch):
     captured = {}
 
-    class FakeOpenAI:
-        def __init__(self, api_key=None):
-            self.responses = SimpleNamespace(create=self.create)
+    class FakeCoreClient:
+        def __init__(self, configuration=None):
+            pass
 
-        def create(self, **kwargs):
+        def generate_response(self, **kwargs):
             captured.update(kwargs)
             return SimpleNamespace(output_text="{}")
 
-    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=FakeOpenAI))
+    monkeypatch.setattr("itk_core.client.OpenAIClient", FakeCoreClient)
     assert audit._run_openai("message", "model", "key") == "{}"
     assert captured["text"] == {"format": {"type": "json_object"}}
     assert "response_format" not in captured

@@ -14,11 +14,13 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Callable
+from types import SimpleNamespace
 from typing import Any
 
 import itk_core.client
 import itk_schemify.extraction as new_extraction
 import itk_schemify.llm as new_llm
+import openai
 import pytest
 from itk_entities import BuildEntityDataset
 from test_entities_legacy_parity import _normalize, sample_dataset
@@ -76,6 +78,16 @@ class FakeChatClient:
             else '{"flagged": false, "categories": []}'
         )
 
+    def generate_response(self, **_):
+        return SimpleNamespace(output_text=json.dumps(STRUCTURED_REPLY))
+
+
+class FakeOpenAI:
+    """Stands in for the OpenAI SDK client the legacy schema proposal builds."""
+
+    def __init__(self, *_, **__):
+        self.responses = SimpleNamespace(create=FakeChatClient().generate_response)
+
 
 def _stub_models(monkeypatch) -> None:
     async def structured_completion(self, *_, **__):
@@ -85,6 +97,7 @@ def _stub_models(monkeypatch) -> None:
         return record
 
     monkeypatch.setattr(itk_core.client, "OpenAIClient", FakeChatClient)
+    monkeypatch.setattr(openai, "OpenAI", FakeOpenAI)
     for llm_module, extraction_module in (
         (legacy_llm, legacy_extraction),
         (new_llm, new_extraction),

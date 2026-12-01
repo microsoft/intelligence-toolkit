@@ -1084,7 +1084,6 @@ source = { editable = "packages/itk-entities" }
 dependencies = [
     { name = "itk-core" },
     { name = "itk-schemify" },
-    { name = "openai" },
     { name = "pandas" },
 ]
 
@@ -1092,7 +1091,6 @@ dependencies = [
 requires-dist = [
     { name = "itk-core", editable = "packages/itk-core" },
     { name = "itk-schemify", editable = "packages/itk-schemify" },
-    { name = "openai", specifier = ">=1.37.1,<2.0.0" },
     { name = "pandas", specifier = ">=2.0.0" },
 ]
 
@@ -1246,8 +1244,8 @@ version = "0.1.0"
 source = { editable = "packages/itk-schemify" }
 dependencies = [
     { name = "ipython" },
+    { name = "itk-core" },
     { name = "jsonschema" },
-    { name = "openai" },
     { name = "pandas" },
     { name = "pypdf" },
     { name = "rapidfuzz" },
@@ -1256,8 +1254,8 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "ipython", specifier = ">=8.0" },
+    { name = "itk-core", editable = "packages/itk-core" },
     { name = "jsonschema", specifier = ">=4.0.0" },
-    { name = "openai", specifier = ">=1.37.1,<2.0.0" },
     { name = "pandas", specifier = ">=2.0.0" },
     { name = "pypdf", specifier = ">=5.1.0,<6.0.0" },
     { name = "rapidfuzz", specifier = ">=3.0.0" },
